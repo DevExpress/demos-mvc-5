@@ -463,6 +463,7 @@
     <PackageReference Include="System.Text.Json" />
     <PackageReference Include="EntityFramework" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="Azure.Identity" />
     <PackageReference Include="System.Security.AccessControl" />
   </ItemGroup>

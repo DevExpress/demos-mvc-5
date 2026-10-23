@@ -408,6 +408,7 @@
     <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
     <PackageReference Include="EntityFramework" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="System.Text.Json" />
     <PackageReference Include="System.Data.SQLite.EF6" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
