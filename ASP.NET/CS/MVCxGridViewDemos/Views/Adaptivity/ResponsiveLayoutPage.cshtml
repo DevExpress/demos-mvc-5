@@ -42,7 +42,7 @@
         }
 
         window.addEventListener('resize', function(evt) {
-            if(ASPxClientUtils && !ASPxClientUtils.androidPlatform)
+            if(window.ASPxClientUtils && !ASPxClientUtils.androidPlatform)
                 return;
             var activeElement = document.activeElement;
             if(activeElement && (activeElement.tagName === "INPUT" || activeElement.tagName === "TEXTAREA") && activeElement.scrollIntoViewIfNeeded)

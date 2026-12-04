@@ -105,7 +105,7 @@
             ScrollIfNeeded();
         });
         function ScrollIfNeeded() {
-            if(ASPxClientUtils && !ASPxClientUtils.androidPlatform)
+            if(window.ASPxClientUtils && !ASPxClientUtils.androidPlatform)
                 return;
             var activeElement = document.activeElement;
             if(!activeElement)
