@@ -16,7 +16,7 @@ To help you explore component features and common code, each interactive MVC 5 d
 
 ## Prerequisites  
 
-Refer to the following DevExpress ASP.NET MVC 5 help topic for information on system requirements (v26.1): [Prerequisites](https://docs.devexpress.com/AspNetMvc/8164/prerequisites).  
+Refer to the following DevExpress ASP.NET MVC 5 help topic for information on system requirements (v26.2): [Prerequisites](https://docs.devexpress.com/AspNetMvc/8164/prerequisites).  
 
 ## Run Demos Locally  
 

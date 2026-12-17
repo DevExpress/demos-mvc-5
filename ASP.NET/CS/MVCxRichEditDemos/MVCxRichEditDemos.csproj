@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="17.0" DefaultTargets="Build">
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="18.0" DefaultTargets="Build">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -32,49 +32,49 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.Charts.v26.1.Core">
+    <Reference Include="DevExpress.Charts.v26.2.Core">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.CodeParser.v26.1">
+    <Reference Include="DevExpress.CodeParser.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Drawing.v26.1">
+    <Reference Include="DevExpress.Drawing.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core">
+    <Reference Include="DevExpress.Office.v26.2.Core">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core">
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.ASPxRichEdit.v26.1">
+    <Reference Include="DevExpress.Web.ASPxRichEdit.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraCharts.v26.1">
+    <Reference Include="DevExpress.XtraCharts.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraCharts.v26.1.Web">
+    <Reference Include="DevExpress.XtraCharts.v26.2.Web">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
@@ -146,41 +146,41 @@
     <Reference Include="System.EnterpriseServices">
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Data.v26.1">
+    <Reference Include="DevExpress.Data.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Utils.v26.1">
+    <Reference Include="DevExpress.Utils.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.ASPxThemes.v26.1">
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.Mvc5.v26.1">
+    <Reference Include="DevExpress.Web.Mvc5.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.v26.1">
+    <Reference Include="DevExpress.Web.v26.2">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>False</Private>
     </Reference>
-    <ProjectReference Include="..\..\..\Components\CS\Web.DemoData\Web.DemoData.csproj">
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
       <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
       <Name>Web.DemoData</Name>
     </ProjectReference>
-    <Reference Include="DevExpress.Printing.v26.1.Core">
+    <Reference Include="DevExpress.Printing.v26.2.Core">
       <HintPath>
       </HintPath>
       <SpecificVersion>False</SpecificVersion>
@@ -293,7 +293,6 @@
     <Content Include="Content\Site.css" />
     <Content Include="Content\sprite.css" />
     <Content Include="Content\sprite.svg" />
-    <Content Include="Content\sprite.png" />
     <Content Include="Content\ui.png" />
     <Content Include="Content\VideoBanner.png" />
     <Content Include="Content\VideoButton.png" />
@@ -516,8 +515,6 @@
           </IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>

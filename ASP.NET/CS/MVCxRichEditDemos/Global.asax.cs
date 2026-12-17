@@ -36,8 +36,9 @@ namespace DevExpress.Web.Demos {
         }
 
         void AccessSettings_UriValidated(object sender, AccessSettings.UriValidatedEventArgs e) {
-            if(e.ValidationContext is ASPxRichEditUriValidationContext) {
-                e.Valid = e.Valid || new Uri(HttpContext.Current.Request.Url, "/Content/ui.png") == e.Uri;
+            if(e.ValidationContext is ASPxRichEditUriValidationContext && e.Uri != null) {
+                var contentRoot = new Uri(HttpContext.Current.Request.Url, VirtualPathUtility.ToAbsolute("~/Content/"));
+                e.Valid |= contentRoot.IsBaseOf(e.Uri);
             }
         }
 

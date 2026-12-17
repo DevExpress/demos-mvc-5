@@ -1,9 +1,11 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Web.Mvc;
 using DevExpress.Security;
 using DevExpress.Web.Mvc;
 using DevExpress.XtraReports.UI;
+using DevExpress.XtraReports.Web.WebDocumentViewer;
 using DevExpress.XtraScheduler;
 using DevExpress.XtraScheduler.Reporting;
 
@@ -15,19 +17,30 @@ namespace DevExpress.Web.Demos {
         public ActionResult ReportTemplatesPartial() {
             return PartialView("ReportTemplatesPartial", SchedulerDataHelper.DataObject);
         }
-        public ActionResult ReportTemplatesViewerPartial() {
-            XtraSchedulerReport report = CreateSchedulerReport(SchedulerDemoHelper.ReportTemplatesOptions);
-            return PartialView("ReportTemplatesViewerPartial", report);
-        }
-        public ActionResult ReportTemplatesViewerExportTo() {
-            XtraSchedulerReport report = CreateSchedulerReport(SchedulerDemoHelper.ReportTemplatesOptions);
-            return ReportViewerExtension.ExportTo((XtraReport)report.Report);
-        }
-        public ActionResult ReportTemplatesUpdateOptions(string reportTemplateFileName, DateTime startDate, DateTime endDate) {
-            SchedulerDemoHelper.ReportTemplatesOptions.ReportTemplateFileName = reportTemplateFileName;
-            SchedulerDemoHelper.ReportTemplatesOptions.StartDate = startDate;
-            SchedulerDemoHelper.ReportTemplatesOptions.EndDate = endDate;
-            return new EmptyResult();
+        public ActionResult ReportTemplatesViewerPartial(string reportTemplateFileName, DateTime? startDate, DateTime? endDate) {
+            WebDocumentViewerModel model = null;
+            if(!string.IsNullOrEmpty(reportTemplateFileName)) {
+                if(!SchedulerDemoHelper.ReportTemplateFileNames.Contains(reportTemplateFileName) || !startDate.HasValue || !endDate.HasValue)
+                    return new HttpStatusCodeResult(400);
+
+                var options = new SchedulerReportTemplatesDemoOptions {
+                    ReportTemplateFileName = reportTemplateFileName,
+                    StartDate = startDate.Value,
+                    EndDate = endDate.Value
+                };
+                using(var report = CreateSchedulerReport(options))
+                using(var stream = new MemoryStream())
+                using(var document = new XtraReport()) {
+                    // The scheduler adapter needs the current request and cannot be restored from a report layout.
+                    report.CreateDocument();
+                    report.SaveDocument(stream);
+                    document.PrintingSystem.LoadDocument(stream);
+                    document.DisplayName = report.DisplayName;
+                    document.ExportOptions.Assign(report.ExportOptions);
+                    model = WebDocumentViewerExtension.GetModel(document);
+                }
+            }
+            return PartialView("ReportTemplatesViewerPartial", model);
         }
 
         XtraSchedulerReport CreateSchedulerReport(SchedulerReportTemplatesDemoOptions options) {

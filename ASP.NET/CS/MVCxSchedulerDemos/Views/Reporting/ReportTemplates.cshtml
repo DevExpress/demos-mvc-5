@@ -6,21 +6,22 @@
     <script type="text/javascript">
         function OnShowPreviewButtonClick(s, e) {
             reportContainer.Show();
-            reportViewer.Refresh();
+            reportViewerPanel.PerformCallback();
         }
         function OnDateChanged(s, e) {
             ValidateTimeInterval();
-            UpdateDemoOptions();
         }
-        function UpdateDemoOptions() {
-            $.ajax({
-                url: '@Url.Action("ReportTemplatesUpdateOptions", "Reporting")',
-                data: {
-                    ReportTemplateFileName: reportTemplateFileName.GetValue(),
-                    StartDate: startDate.GetValueString(),
-                    EndDate: endDate.GetValueString()
-                }
-            });
+        function OnReportPreviewBeginCallback(s, e) {
+            if(window.reportViewer)
+                reportViewer.Close();
+            showPreview.SetEnabled(false);
+            e.customArgs["reportTemplateFileName"] = reportTemplateFileName.GetValue();
+            e.customArgs["startDate"] = startDate.GetValueString();
+            e.customArgs["endDate"] = endDate.GetValueString();
+        }
+        function OnReportPreviewEndCallback(s, e) {
+            showPreview.SetEnabled(true);
+            reportViewer.AdjustControl();
         }
         function ValidateTimeInterval() {
             var startValue = startDate.GetDate();
@@ -37,7 +38,6 @@
                     settings.Theme = DemoHelper.Instance.Theme;
                     settings.SelectedIndex = 0;
                     settings.Properties.Caption = "Select a template file to load...";
-                    settings.Properties.ClientSideEvents.ValueChanged = "UpdateDemoOptions";
                 }).BindList(SchedulerDemoHelper.ReportTemplateFileNames).GetHtml()
         </div>
         <div class="options-item">
